@@ -1,0 +1,7 @@
+DILBAZ - TELEFONA KURULUM
+1) Bu klasoru (veya zip'i acip) herhangi bir ucretsiz statik siteye yukle: Netlify Drop (app.netlify.com/drop), Cloudflare Pages veya GitHub Pages. Surukle-birak yeterli, HTTPS adresi verir.
+2) Telefonda o adresi ac.
+   Android (Chrome): menu > 'Uygulamayi yukle' / 'Ana ekrana ekle'.
+   iPhone (Safari): Paylas > 'Ana Ekrana Ekle'.
+3) Ilk acilistan sonra internetsiz de calisir (ilerlemen telefonda saklanir).
+Not: Dilbaz.html dosyasini dogrudan acarsan da calisir ama ana ekrana uygulama olarak kurulmaz.
