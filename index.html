@@ -291,12 +291,30 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em}
 .hero .btn{color:var(--navy)}
 .page{padding-top:22px}
 .tabs{box-shadow:0 -6px 20px rgba(15,27,61,.08)}
+
+/* gelişmiş kullanıcı akışı */
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 4px 14px rgba(15,27,61,.05)}
+.searchbox svg{width:20px;height:20px;color:var(--ink2);flex:none}
+.searchbox input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:600 15px var(--fb)}
+.searchbox input::placeholder{color:var(--ink2)}
+.daily{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--accent) 8%,var(--card)));border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.daily strong{display:block;font:800 20px var(--fd)}
+.daily .bar{width:100%;min-width:180px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.seg{display:flex;gap:6px}.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font:800 13px var(--fb)}
+.seg button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--acct)}
+.achievements{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;color:var(--ink2)}
+.badge-card.locked{opacity:.45}.badge-card b{color:var(--ink);font-size:13px}.badge-card span{font-size:24px}
+.toast{position:fixed;z-index:60;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);max-width:min(560px,calc(100% - 32px));width:max-content;border-radius:12px;background:#10162e;color:#fff;padding:10px 14px;font:700 14px var(--fb);box-shadow:0 8px 28px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0c1430;--ink:#eaf0ff;--ink2:#a7b3d6}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="sheet"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>/* Dilbaz içerik çekirdeği.
    Kelime kaydı: [kelime, okunuş, Türkçe, "eş anlamlı — Türkçe", örnek, örnek Türkçe, örnek okunuş]
    Çince örneklerde "/" kelime sınırıdır (cümle kurma adımı için). */
@@ -9595,12 +9613,16 @@ ALL.forEach(u => {
 
 /* ---------- kayıt ---------- */
 const KEY = 'dilbaz.v1';
-const defState = () => ({ lang: 'en', xp: 0, streak: 0, last: '', done: {}, srs: {}, lt: {}, mock: {} });
+const defState = () => ({ lang: 'en', xp: 0, xpToday: 0, xpDate: '', goal: 20, streak: 0, last: '', theme: 'system', done: {}, srs: {}, lt: {}, mock: {} });
 function load() { try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) return Object.assign(defState(), j); } catch (e) {} return defState(); }
 let S = load();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function touch() { const t = todayStr(); if (S.last === t) return; S.streak = S.last === ydayStr() ? S.streak + 1 : 1; S.last = t; }
-function addXP(n) { S.xp += n; touch(); save(); }
+function addXP(n) {
+  const t = todayStr();
+  if (S.xpDate !== t) { S.xpDate = t; S.xpToday = 0; }
+  S.xp += n; S.xpToday += n; touch(); save();
+}
 const streakNow = () => (S.last === todayStr() || S.last === ydayStr() ? S.streak : 0);
 const stepsDone = u => STEPS.filter(s => (S.done[u.id] || {})[s.id]).length;
 
@@ -9624,7 +9646,7 @@ function dueList(lang) {
 }
 
 /* ---------- ses ---------- */
-const canSpeak = false; /* ses kaldırıldı: yalnızca okunuş gösterilir */
+const canSpeak = true;
 function hasVoice(lang) {
   try { const p = LANGS[lang].tts.slice(0, 2); return canSpeak && speechSynthesis.getVoices().some(v => v.lang && v.lang.toLowerCase().indexOf(p) === 0); } catch (e) { return false; }
 }
@@ -9660,6 +9682,9 @@ let L = null;
 function render() {
   const lg = V.name === 'lesson' && L ? L.lang : S.lang;
   document.documentElement.setAttribute('data-l', lg);
+  if (S.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  else if (S.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.removeAttribute('data-theme');
   const app = $('#app');
   app.className = V.name === 'lesson' ? 'in-lesson' : '';
   if (V.name === 'lesson') { app.innerHTML = lessonHTML(); return; }
@@ -9668,6 +9693,17 @@ function render() {
   app.innerHTML = topHTML() + body + tabsHTML();
 }
 const go = (name) => { clearTimer(); V = { name: name }; L = null; render(); window.scrollTo(0, 0); };
+function applyTheme() {
+  if (S.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  else if (S.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.removeAttribute('data-theme');
+}
+let toastTimer = null;
+function showToast(message) {
+  const el = $('#toast'); if (!el) return;
+  el.textContent = message; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
 
 function topHTML() {
   return `<header class="top"><div class="brand"><span class="logo">D</span>Dilbaz</div>
@@ -9696,6 +9732,10 @@ function unitCard(u) {
 function homeHTML() {
   const us = unitsOf(S.lang);
   const next = us.find(u => stepsDone(u) < 4);
+  if (S.xpDate !== todayStr()) { S.xpDate = todayStr(); S.xpToday = 0; save(); }
+  const goal = S.goal || 20, pct = Math.min(100, Math.round((S.xpToday || 0) / goal * 100));
+  const daily = `<section class="daily"><div><span class="k" style="color:var(--ink2)">Günlük hedef</span><strong>${S.xpToday || 0} / ${goal} XP</strong></div><div class="bar"><i style="width:${pct}%"></i></div></section>`;
+  const search = `<label class="searchbox" for="globalSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="globalSearch" type="search" placeholder="Ders veya kelime ara" autocomplete="off"></label>`;
   const hero = next
     ? `<section class="hero"><span class="k">Sıradaki ders · ${next.lvl}</span><h2>${esc(next.title)}</h2><p>Kelimeler, hikaye, test ve cümle kurma: yaklaşık 10 dakika.</p><button class="btn" data-act="open" data-u="${next.id}">Başla</button></section>`
     : `<section class="hero"><span class="k">Tebrikler</span><h2>Tüm ${LANGS[S.lang].name} dersleri tamam</h2><p>Sınav hazırlık sekmesine ya da tekrar çalışmasına geçebilirsin.</p></section>`;
@@ -9708,7 +9748,7 @@ function homeHTML() {
     return `<div class="lvl ${all ? 'done' : ''} ${cur ? 'cur' : ''}"><div class="node">${all ? '✓' : lv.id}</div>
     <details ${cur || !next ? 'open' : ''}><summary class="hd"><b>${lv.id} · ${lv.n}</b><span>${lv.d} · ${wc} kelime · ${dn}/${list.length} ders</span></summary><div class="ulist">${list.map(unitCard).join('')}</div></details></div>`;
   }).join('');
-  return langsHTML() + `<main class="page">${hero}<div class="path">${path}</div></main>`;
+  return langsHTML() + `<main class="page">${search}${daily}${hero}<div class="path">${path}</div></main>`;
 }
 
 /* ---------- sınavlar ---------- */
@@ -9757,6 +9797,15 @@ function meHTML() {
     const us = unitsOf(k), d = us.filter(u => stepsDone(u) === 4).length;
     return `<div class="lp"><div class="r"><span>${LANGS[k].name}</span><span>${d}/${us.length} ders</span></div><div class="bar"><i style="width:${us.length ? d / us.length * 100 : 0}%"></i></div></div>`;
   }).join('');
+  const theme = S.theme || 'system';
+  const themeControls = `<div class="settings-row"><div><b>Uygulama teması</b><p class="note">Işık, koyu veya sistem ayarı</p></div><div class="seg"><button data-act="theme" data-v="light" aria-pressed="${theme === 'light'}">Açık</button><button data-act="theme" data-v="dark" aria-pressed="${theme === 'dark'}">Koyu</button><button data-act="theme" data-v="system" aria-pressed="${theme === 'system'}">Oto</button></div></div>`;
+  const goalControls = `<div class="settings-row"><div><b>Günlük hedef</b><p class="note">Her gün kazanılacak XP</p></div><div class="seg"><button data-act="goal" data-v="10" aria-pressed="${S.goal === 10}">10</button><button data-act="goal" data-v="20" aria-pressed="${S.goal === 20}">20</button><button data-act="goal" data-v="30" aria-pressed="${S.goal === 30}">30</button></div></div>`;
+  const achievements = [
+    { icon: '🌱', name: 'İlk adım', ok: doneUnits > 0 },
+    { icon: '🔥', name: 'Seri', ok: streakNow() >= 3 },
+    { icon: '📚', name: '50 kelime', ok: keys.length >= 50 }
+  ].map(b => `<div class="badge-card ${b.ok ? '' : 'locked'}"><span>${b.icon}</span><b>${b.name}</b></div>`).join('');
+  const transfer = `<div class="grid2"><button class="btn ghost" data-act="export">İlerlemeyi indir</button><button class="btn ghost" data-act="import">Yedeği yükle</button></div><input id="importFile" type="file" accept="application/json" hidden>`;
   const reset = V.confirm
     ? `<div class="card"><p><b>Tüm ilerleme silinsin mi?</b> Puan, seri ve kelime listesi sıfırlanır.</p><div class="grid2" style="margin-top:10px"><button class="btn ghost" data-act="resetno">Vazgeç</button><button class="btn" data-act="resetyes">Evet, sil</button></div></div>`
     : '<button class="btn ghost" data-act="resetask">İlerlemeyi sıfırla</button>';
@@ -9764,6 +9813,8 @@ function meHTML() {
   <div class="grid2"><div class="card stat"><b>${S.xp}</b><span>Toplam puan</span></div><div class="card stat"><b>${streakNow()}</b><span>Günlük seri</span></div>
   <div class="card stat"><b>${keys.length}</b><span>Çalışılan kelime</span></div><div class="card stat"><b>${doneUnits}</b><span>Biten ders</span></div></div>
   <section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>Dillere göre ilerleme</h2>${bars}</section>
+  <section class="card" style="display:flex;flex-direction:column;gap:16px"><h2>Ayarlar</h2>${themeControls}${goalControls}${transfer}</section>
+  <section class="card" style="display:flex;flex-direction:column;gap:10px"><h2>Başarılar</h2><div class="achievements">${achievements}</div></section>
   <section class="card" style="display:flex;flex-direction:column;gap:8px"><h2>Nasıl öğreniyoruz?</h2>
   <ol class="method"><li><b>Kelime:</b> anlam, eş anlamlı ve örnek cümle birlikte görülür.</li><li><b>Hikaye:</b> kelime gerçek bir bağlamda tekrar karşına çıkar. Bilmediğine dokun.</li><li><b>Test:</b> anlamı hatırlamak, öğrenmenin en güçlü yoludur.</li><li><b>Cümle kurma:</b> kelimeyi kendin kullanarak pekiştirirsin.</li><li><b>Tekrar:</b> unuttuğun kelimeler tam unutacağın sırada geri gelir.</li></ol></section>
   ${reset}</main>`;
@@ -10259,14 +10310,40 @@ document.addEventListener('input', ev => {
   const id = ev.target.id;
   if (id === 'wtxt' && L && L.b) L.b.txt = ev.target.value;
   else if ((id === 'dtxt' || id === 'etxt') && V) { V.txt = ev.target.value; const c = $('#wcn'); if (c) c.textContent = countW(V.txt, V.lang || (V.x && examOf(V.x).lang)); }
+  else if (id === 'globalSearch') {
+    const q = ev.target.value.trim().toLowerCase();
+    document.querySelectorAll('.ucard').forEach(card => { card.hidden = !!q && !card.textContent.toLowerCase().includes(q); });
+  }
 });
-document.addEventListener('change', ev => { if (ev.target.dataset && ev.target.dataset.act === 'tchk') extraAct('tchk', ev.target); });
+document.addEventListener('change', ev => {
+  if (ev.target.dataset && ev.target.dataset.act === 'tchk') extraAct('tchk', ev.target);
+  if (ev.target.id === 'importFile' && ev.target.files && ev.target.files[0]) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!data.done || !data.srs) throw new Error('Geçersiz yedek');
+        S = Object.assign(defState(), data); save(); applyTheme(); V = { name: 'me' }; render(); showToast('İlerleme yedeği yüklendi');
+      } catch (e) { showToast('Yedek dosyası okunamadı'); }
+    };
+    reader.readAsText(ev.target.files[0]);
+  }
+});
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeSheet(); });
 
 function act(a, el) {
   switch (a) {
     case 'tab': closeSheet(); V = { name: el.dataset.v }; L = null; render(); window.scrollTo(0, 0); break;
     case 'lang': S.lang = el.dataset.l; save(); render(); break;
+    case 'theme': S.theme = el.dataset.v; save(); applyTheme(); render(); showToast('Tema güncellendi'); break;
+    case 'goal': S.goal = +el.dataset.v; save(); render(); showToast('Günlük hedef güncellendi'); break;
+    case 'export': {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'dilbaz-yedek-' + todayStr() + '.json'; a.click(); URL.revokeObjectURL(url);
+      showToast('Yedek dosyası indirildi'); break;
+    }
+    case 'import': $('#importFile').click(); break;
     case 'open': closeSheet(); openUnit(el.dataset.u); break;
     case 'close': closeSheet(); { const ex = L && L.u && L.u.id.indexOf('x-') === 0; const rv = L && L.kind === 'review', lt = L && L.kind === 'ltest'; go(rv ? 'review' : lt ? 'practice' : ex ? 'exams' : (L && L.u && L.u.id.indexOf('h-') === 0) ? 'hadith' : 'home'); } break;
     case 'say': speak(el.dataset.t, el.dataset.l); break;
