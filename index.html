@@ -287,6 +287,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em}
 .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(242,184,75,.45),transparent 70%)}
 .hero .btn{color:var(--navy)}
 .page{padding-top:22px}
+.page::before{content:"";position:fixed;z-index:-2;inset:96px 0 70px;pointer-events:none;background:radial-gradient(420px 260px at 12% 18%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 72%),radial-gradient(360px 260px at 88% 70%,rgba(242,184,75,.10),transparent 68%)}
 body::before{content:"";position:fixed;z-index:-1;left:-8%;right:-8%;top:62px;height:210px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(89,149,255,.03));filter:blur(.2px);pointer-events:none}
 .tabs{box-shadow:0 -6px 20px rgba(15,27,61,.08)}
 
@@ -8993,6 +8994,97 @@ XP('dele','Extra DELE 4',[
 "emprender|girişmek|iniciar|Quiero emprender un negocio.|Bir iş kurmaya girişmek istiyorum.",
 "ocurrir|meydana gelmek|suceder|Eso suele ocurrir en verano.|Bu genellikle yazın olur.",]);
 </script>
+<script>/* Ek kelime paketleri: her dilde yeni tema ve kullanım alanları */
+P('en','A1','Şehir hayatı gelişmiş',[
+"sidewalk|kaldırım|pavement|The sidewalk is busy.||",
+"crosswalk|yaya geçidi|pedestrian crossing|Use the crosswalk.|",
+"subway|metro|underground|Take the subway downtown.|",
+"traffic|trafik|congestion|Traffic is heavy.||",
+"district|semt, bölge|area|This district is old.||",
+"apartment|daire|flat|We moved to a new apartment.|",
+"bakery|fırın, pastane|bake shop|The bakery opens early.|",
+"library|kütüphane|reading room|The library is quiet.|",
+"pharmacy|eczane|drugstore|Buy medicine at the pharmacy.|",
+"station|istasyon|terminal|The train station is near.||"]);
+P('en','B1','İş yaşamı 2',[
+"deadline|son teslim tarihi|due date|We met the deadline.|",
+"colleague|iş arkadaşı|coworker|My colleague helped me.|",
+"meeting|toplantı|conference|The meeting starts at nine.|",
+"project|proje|plan|The project is on schedule.|",
+"report|rapor|document|Write a short report.|",
+"client|müşteri|customer|The client approved the design.|",
+"salary|maaş|pay|Her salary increased.|",
+"promotion|terfi|advance|He received a promotion.|",
+"responsibility|sorumluluk|duty|This role has responsibility.|",
+"teamwork|takım çalışması|cooperation|Teamwork is essential.|"]);
+P('en','B2','Toplum ve inovasyon',[
+"innovation|yenilik|novelty|Innovation drives growth.|",
+"equality|eşitlik|fairness|Equality is a basic right.|",
+"infrastructure|altyapı|facilities|Repair the infrastructure.|",
+"policy|politika|strategy|The policy changed.||",
+"community|topluluk|society|The community worked together.|",
+"research|araştırma|study|The research is ongoing.|",
+"sustainability|sürdürülebilirlik|durability|Support sustainability.|",
+"accessibility|erişilebilirlik|availability|Improve accessibility.|",
+"investment|yatırım|funding|The investment helped local schools.|",
+"development|gelişim|progress|The development was rapid.|"]);
+P('es','A1','Viajar más',[
+"billete|bilet|ticket|Necesito un billete.||",
+"maleta|bavul|suitcase|Mi maleta es pequeña.|",
+"pasaporte|pasaport|passport|Muestra tu pasaporte.|",
+"hotel|otel|inn|Reservamos un hotel.|",
+"playa|plaj|beach|La playa está cerca.|",
+"tren|tren|train|El tren llega tarde.|",
+"autobús|otobüs|bus|Tomamos el autobús.|",
+"vuelo|uçuş|flight|El vuelo fue largo.|",
+"mapa|harita|map|Necesito un mapa.|",
+"guía|rehber|guide|La guía explicó todo.|"]);
+P('es','B1','Trabajo y oficina',[
+"empresa|şirket|company|La empresa crece.|",
+"jefe|patron|boss|Mi jefe está ocupado.|",
+"proyecto|proje|project|Terminamos el proyecto.|",
+"correo|e-posta|email|Envié el correo.|",
+"reunión|toplantı|meeting|La reunión fue útil.|",
+"contrato|sözleşme|contract|Firmamos el contrato.|",
+"cliente|müşteri|client|La clienta habló con nosotros.|",
+"presupuesto|bütçe|budget|El presupuesto es limitado.|",
+"objetivo|hedef|goal|Nuestro objetivo es claro.|",
+"plazo|son tarih|deadline|El plazo vence mañana.|"]);
+P('zh','A1','城市生活',[
+"地铁|dìtiě|metro||我坐地铁去上班。|Metro ile işe giderim.",
+"交通|jiāotōng|trafik||交通有时候很堵。|Bazen trafik yoğun olur.",
+"银行|yínháng|banka||银行在这条街上。|Banka bu caddede.",
+"邮局|yóujú|postane||我要去邮局寄信。|Mektup göndermek için postaneye gideceğim.",
+"超市|chāoshì|süpermarket||超市离我家很近。|Süpermarket evime çok yakın.",
+"公园|gōngyuán|park||孩子们在公园玩。|Çocuklar parktayken oynuyor.",
+"医院|yīyuàn|hastane||他去医院看医生。|Doktor görmek için hastaneye gidiyor.",
+"图书馆|túshūguǎn|kütüphane||图书馆今天不开门。|Kütüphane bugün açık değil.",
+"商店|shāngdiàn|mağaza||这家商店很大。|Bu mağaza çok büyük.",
+"街道|jiēdào|cadde, sokak||这条街道很安静。|Bu sokak çok sessiz."]);
+P('zh','B1','工作与项目',[
+"工作|gōngzuò|iş||我的工作很有意思。|İşim çok ilginç.",
+"同事|tóngshì|iş arkadaşı||我的同事很好。|İş arkadaşım iyi.",
+"会议|huìyì|toplantı||会议上午开始。|Toplantı sabah başlıyor.",
+"计划|jìhuà|plan||这个计划需要修改。|Bu planın değiştirilmesi gerekiyor.",
+"任务|rènwu|görev||任务有时间限制。|Görevin zaman sınırı var.",
+"报告|bàogào|rapor||他写了一份报告。|Bir rapor yazdı.",
+"客户|kèhù|müşteri||客户很满意。|Müşteri memnun.",
+"工资|gōngzī|maaş||他的工资提高了。|Maaşı arttı.",
+"机会|jīhuì|fırsat||这是一个好机会。|Bu iyi bir fırsat.",
+"合作|hézuò|iş birliği||我们合作完成任务。|Görevi iş birliğiyle tamamladık."]);
+P('ar','A1','المدينة والحياة',[
+"شارع|shāriʿ|sokak||الشارع واسع.|Caddeler geniştir.",
+"مدرسة|madrasah|okul||المدرسة قرب البيت.|Okul evin yakınında.",
+"جامعة|jāmiʿah|üniversite||ألتحق بالجامعة.|Üniversiteye kaydoluyorum.",
+"مطار|maṭār|havaalanı||المطار بعيد.|Havaalanı uzak.",
+"مستشفى|mustashfā|hastane||المستشفى مفتوح.|Hastane açık.",
+"صيدلية|ṣaydaliyah|eczane||أشتري الدواء من الصيدلية.|İlacı eczaneden alırım.",
+"مطعم|maṭʿam|restoran||المطعم مزدحم.|Restoran kalabalık.",
+"سوق|sūq|pazar, market||ذهبنا إلى السوق.|Markete gittik.",
+"فندق|funduq|otel||حجزنا فندقًا.|Bir otel ayırttık.",
+"محطة|maḥaṭṭah|istasyon||المحطة أمامنا.|İstasyon önümüzde."
+]);
+</script>
 <script>/* Hadislerle İngilizce: 40 ders. Metinler, hadislerin tam metninin İngilizce anlam çevirisidir (sade dille, kendi çevirimdir);
    dil çalışması içindir, dinî kaynak yerine geçmez. Kaynak notları: kitap adı, ravi. */
 H(1,'Niyet','Ömer b. el-Hattâb\'dan; Buhârî, Müslim',[
@@ -9752,7 +9844,7 @@ function dueList(lang) {
 }
 
 /* ---------- ses ---------- */
-const canSpeak = true;
+const canSpeak = false; /* Sistem TTS kalitesiz olduğu için sözel çıktı kapalı; okunuş metni öne çıkarılır */
 function hasVoice(lang) {
   try { const p = LANGS[lang].tts.slice(0, 2); return canSpeak && speechSynthesis.getVoices().some(v => v.lang && v.lang.toLowerCase().indexOf(p) === 0); } catch (e) { return false; }
 }
@@ -10169,7 +10261,7 @@ function listen(lang, long, onres, onend) {
 function makeLevelQuiz(lang, lvl) {
   const ws = shuffle(lvlWords(lang, lvl)), li = LEVELS.findIndex(x => x.id === lvl), voice = hasVoice(lang), list = [];
   PQ = ws;
-  ws.slice(0, 20).forEach(e => {
+  ws.slice(0, 30).forEach(e => {
     let types = li <= 1 ? ['w2t', 't2w'] : li === 2 ? ['w2t', 't2w', 'cloze'] : ['t2w', 'cloze', 'cloze', 'w2t'];
     if (voice && li >= 1) types = types.concat('listen');
     types = types.filter(t => t !== 'cloze' || findSplit(strip(e.ex), e.w, lang));
@@ -10194,7 +10286,7 @@ function practiceHTML() {
   const row = (t, d, act, b) => `<article class="card prc"><div><h2>${t}</h2><p class="note">${d}</p></div><button class="btn" data-act="${act}" data-lv="${lv}">${b}</button></article>`;
   return langsHTML() + `<main class="page"><h1>Pratik</h1><p class="lead">Seviyeni seç. Bu seviyede ${ws.length} kelime var; bunlarla test ol ve kendi metnini yaz.</p>
   <div class="lchips" role="group" aria-label="Seviye">${chips}</div>
-  ${row('Seviye testi · ' + lv, `20 soru, %70 ve üstü geçer.${best != null ? ' En iyi sonucun: %' + best + (best >= 70 ? ' ✓' : '') : ''}`, 'ltest', 'Testi başlat')}
+  ${row('Seviye testi · ' + lv, `30 soru, %70 ve üstü geçer.${best != null ? ' En iyi sonucun: %' + best + (best >= 70 ? ' ✓' : '') : ''}`, 'ltest', 'Testi başlat')}
   ${row('Yazma', WP[lv][0] + ' (en az ' + (l === 'zh' ? WP[lv][2] + ' karakter' : WP[lv][1] + ' kelime') + ')', 'ptask-write', 'Yazmaya başla')}</main>`;
 }
 
@@ -10290,7 +10382,11 @@ function startMock(id, mode) {
   let b;
   if (mode === 'fixed') b = base;
   else if (mode === 'full' && base) b = { mins: base.mins + 15, passages: base.passages, items: base.items.concat(genItems(id, 30)) };
-  else { const n = mode === 'g40' ? 40 : 20; b = { mins: n === 40 ? 30 : 15, passages: {}, items: genItems(id, n) }; }
+  else {
+    const limits = { g20: [20,15], g40: [40,30], g60: [60,45], g80: [80,60], g100: [100,75] };
+    const c = limits[mode] || limits.g20;
+    b = { mins: c[1], passages: {}, items: genItems(id, c[0]) };
+  }
   clearTimer();
   V = { name: 'mock', x: id, b: b, mode: mode, i: 0, ans: [], left: b.mins * 60, done: false, back: 'exams' };
   TIMER = setInterval(() => {
@@ -10323,7 +10419,7 @@ function extasksHTML() {
   const x = examOf(V.x), l = x.lang, tk = (window.TASKS || {})[V.x] || [], b = EXQ[V.x];
   const ic = { speak: 'Konuşma', write: 'Yazma', trans: 'Çeviri' };
   return `<main class="page"><button class="btn ghost" data-act="tab" data-v="exams" style="align-self:flex-start;padding:8px 14px">← Sınavlar</button><h1>${esc(x.name)} · görevler</h1>
-  ${[b ? ['fixed', 'Sınav tarzı deneme', 'Okuma parçaları ve resmî soru tipleri', b.items.length, b.mins] : null, ['g20', 'Kelime denemesi · 20 soru', 'Anlam, eş anlamlı, boşluk doldurma, cümle anlamı · her seferinde farklı', 20, 15], ['g40', 'Kelime denemesi · 40 soru', 'Tüm kelime paketlerinden karışık, uzun deneme', 40, 30], b ? ['full', 'Tam deneme', 'Sınav tarzı sorular + 30 karışık kelime sorusu', b.items.length + 30, b.mins + 15] : null].filter(Boolean).map(m => { const bk = (S.mock || {})[m[0] === 'fixed' ? V.x : V.x + ':' + m[0]]; return `<article class="card prc" style="--accent:${ACC[l]};--acct:${ACC[l]}"><div><h2>${m[1]}</h2><p class="note">${m[2]}</p><p class="note">${m[3]} soru · ${m[4]} dakika${bk != null ? ' · en iyi %' + bk : ''}</p></div><button class="btn" data-act="mock" data-x="${V.x}" data-m="${m[0]}">Başla</button></article>`; }).join('')}
+  ${[b ? ['fixed', 'Sınav tarzı deneme', 'Okuma parçaları ve resmî soru tipleri', b.items.length, b.mins] : null, ['g20', 'Kelime denemesi · 20 soru', 'Anlam, eş anlamlı, boşluk doldurma, cümle anlamı · her seferinde farklı', 20, 15], ['g40', 'Kelime denemesi · 40 soru', 'Tüm kelime paketlerinden karışık, uzun deneme', 40, 30], ['g60', 'Gelişmiş deneme · 60 soru', 'Geniş kelime havuzundan altı soru türü', 60, 45], ['g80', 'Yoğun deneme · 80 soru', 'Uzun süreli, kapsamlı kelime ve anlam çalışması', 80, 60], ['g100', 'Mega deneme · 100 soru', 'Maksimum tekrar; sınav öncesi maraton modu', 100, 75], b ? ['full', 'Tam deneme', 'Sınav tarzı sorular + 30 karışık kelime sorusu', b.items.length + 30, b.mins + 15] : null].filter(Boolean).map(m => { const bk = (S.mock || {})[m[0] === 'fixed' ? V.x : V.x + ':' + m[0]]; return `<article class="card prc" style="--accent:${ACC[l]};--acct:${ACC[l]}"><div><h2>${m[1]}</h2><p class="note">${m[2]}</p><p class="note">${m[3]} soru · ${m[4]} dakika${bk != null ? ' · en iyi %' + bk : ''}</p></div><button class="btn" data-act="mock" data-x="${V.x}" data-m="${m[0]}">Başla</button></article>`; }).join('')}
   ${tk.map((t, i) => `<article class="card prc" style="--accent:${ACC[l]};--acct:${ACC[l]}"><div><span class="tag">${ic[t.t]}</span><h2 style="margin-top:6px">${esc(t.title)}</h2><p class="note">${esc(t.tr)}</p></div><button class="btn" data-act="etask" data-n="${i}">Aç</button></article>`).join('')}</main>`;
 }
 function openETask(i) {
