@@ -12,9 +12,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dilbaz">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Düzen: tek sütunlu mobil uygulama, altta sekme çubuğu; ders ekranı tam sayfa akış. */
@@ -273,7 +270,7 @@ small.rd{display:block;font:600 12px/1.2 var(--fb);color:var(--ink2);margin-top:
 
 /* kurumsal görünüm */
 :root{--fd:'Plus Jakarta Sans','Inter',system-ui,sans-serif;--fb:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--paper:#eef1f7;--line:#dde2ee;--ink:#0f1b3d;--ink2:#52607f;--navy:#0b1f4d;--gold:#f2b84b}
-body{font-weight:500;letter-spacing:-.005em;background-color:var(--paper);background-image:radial-gradient(520px 160px at 85% -60px,rgba(242,184,75,.28),transparent 70%),radial-gradient(600px 160px at 0% 0,rgba(90,140,255,.35),transparent 70%),linear-gradient(135deg,#071538 0%,#0f2c6b 60%,#16418f 100%);background-repeat:no-repeat;background-size:100% 112px,100% 112px,100% 112px}
+body{font-weight:500;letter-spacing:-.005em;background-color:var(--paper);background-image:radial-gradient(circle at 92% 8%,rgba(242,184,75,.22),transparent 18%),radial-gradient(circle at 8% 16%,rgba(70,145,255,.28),transparent 22%),linear-gradient(160deg,#081632 0%,#102f69 54%,#1b4d96 100%);background-repeat:no-repeat;background-size:100% 154px,100% 154px,100% 154px}
 h1,h2,h3{font-weight:700;letter-spacing:-.02em}
 .top{color:#fff}
 .brand{color:#fff;font-weight:800;letter-spacing:-.02em}
@@ -290,6 +287,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em}
 .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(242,184,75,.45),transparent 70%)}
 .hero .btn{color:var(--navy)}
 .page{padding-top:22px}
+body::before{content:"";position:fixed;z-index:-1;left:-8%;right:-8%;top:62px;height:210px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(89,149,255,.03));filter:blur(.2px);pointer-events:none}
 .tabs{box-shadow:0 -6px 20px rgba(15,27,61,.08)}
 
 /* gelişmiş kullanıcı akışı */
@@ -363,6 +361,15 @@ XP.seen = {};
 window.H = function (no, title, src, lines, sents, extraLines) {
   var f = function (l) { var a = l.split('|'); return mk([a[0], '', a[1], a[2], a[3], a[4]]); };
   CONTENT.hadis.push({ id: 'h-' + no, no: no, src: src, lang: 'en', lvl: 'Hadis', title: title, words: lines.map(f), extra: (extraLines || []).map(f), story: { t: 'Hadis ' + no + ' · ' + title, s: sents } });
+};
+/* Hadislerin Çince ve İspanyolca öğrenme paketleri */
+window.HZ = function (no, title, src, lines, sents) {
+  var f = function (l) { var a = l.split('|'); return mk([a[0], a[1], a[2], a[3], a[4], a[5], '']); };
+  CONTENT.hadis.push({ id: 'h-z-' + no, no: no, src: src, lang: 'zh', lvl: 'Hadis · Çince', title: title, words: lines.map(f), extra: [], story: { t: 'Hadis · ' + title, s: sents } });
+};
+window.HS = function (no, title, src, lines, sents) {
+  var f = function (l) { var a = l.split('|'); return mk([a[0], '', a[1], a[2], a[3], a[4], '']); };
+  CONTENT.hadis.push({ id: 'h-s-' + no, no: no, src: src, lang: 'es', lvl: 'Hadis · İspanyolca', title: title, words: lines.map(f), extra: [], story: { t: 'Hadith · ' + title, s: sents } });
 };
 </script>
 <script>/* İngilizce: A0 → C1 */
@@ -9366,6 +9373,105 @@ H(40,'İyiliğe vesile olan','Ebû Mes\'ûd el-Ensârî\'den; Müslim',[
 "good|iyilik, hayır|goodness|Do good to others.|Başkalarına iyilik yap.",
 "inspire|ilham vermek|motivate|Teachers inspire students.|Öğretmenler öğrencilere ilham verir."],
 [["Whoever {guides=guide} someone to {good} will have a reward {equal} to that of the one who does it.","Kim bir hayra vesile olursa, onu yapanın sevabı gibi sevap alır."]]);
+
+HZ(41,'意图决定行为','欧麦尔·本·哈塔卜；布哈里、穆斯林',[
+"意图|yìtú|niyet|amelede niyet önemlidir|His intention determines the deed.|Yaptığı iş niyetiyle belirlenir.",
+"行为|xíngwéi|davranış, iş|İnsan davranışını görürüz|Actions follow intentions.|Davranış niyeti takip eder.",
+"分量|fènliàng|ölçü, pay|Her şeyin bir ölçüsü var|Its reward is according to it.|Mükafatı ona göredir.",
+"迁移|qiān yí|göç etmek|Allah yolunda göç etti|Migration is for God.|Göç Allah içindir.",
+"婚姻|hūnyīn|evlilik|Bir evlilik niyetiyle evlendi|And marriage is for a purpose.|Evlilikte bir niyet vardır."],
+[["{意图决定行为}。","Her amelde niyet esastır."],
+["一个人迁移是为了得到今世的事物，那就是他得到的。","Bir kişi dünyevi kazanç için göç ederse, aldığı şey odur."],
+["一个人迁移是为了得到真主和使者的喜悦，那就是他的报酬。","Allah ve Resûlü'nün rızası için göç edenin mükafatı onunladır." ]]);
+
+HZ(42,'兄弟情谊','安奈斯·本·马立克；布哈里、穆斯林',[
+"兄弟|xiōngdì|kardeş|Müslüman kardeşi unutma|Love your brother sincerely.|Kardeşini samimi sev.",
+"喜欢|xǐhuān|sevmek, hoşlanmak|Bunu sevmek kolaydır|Love what you love for yourself.|Sevdiğini kendin gibi sev.",
+"自己|zìjǐ|kendisi|Kendine iyi davran|Love for yourself as a person.|Kendin için istediğini.",
+"信仰|xìnyăng|iman|İman kalpte büyür|True faith strengthens love.|İman kardeşliği güçlendirir."],
+[["你们中，若不爱{兄弟}如爱自己，就不是真正的信仰。","Kardeşini kendin için sevmediğin sürece iman etmiş sayılmazsın."],
+["为他人保留善意，就是为自己积累善意。","İnsan başkası için istediğini kendisi için istemiş olur." ]]);
+
+HZ(43,'施舍微笑','艾布·阿慕尔；提尔米齐',[
+"微笑|wēixiào|gülümsemek|Bir gülümseme sevgi verir|A smile is charity.|Gülümsemek sadakadır.",
+"善意|shànyì|iyilik|Küçük de olsa iyilik yap|Kindness is charity.|İyilik sadakadır.",
+"道路|dàolù|yol|Yoldaki taşları kaldır|Remove harm from the road.|Yoldan zarar kaldırmak.",
+"兄弟|xiōngdì|kardeş|Arkadaşına yardım et|Help your brother.|Kardeşine yardım et."],
+[["你对兄弟的微笑也是{施舍}。","Kardeşine gülümsemen sadakadır."],
+["指引迷路的人，替人搬走障碍，都是善行。","Yolu kaybedene yol göstermek ve yoldan engel kaldırmak iyiliktir." ]]);
+
+HZ(44,'宽容地行善','萨尔曼；穆斯林',[
+"宽容|kuānróng|hoşgörü|Başkalarına hoşgörü göster|Be tolerant with people.|İnsanlara hoşgörüyle davran.",
+"容易|róngyì|kolay|Kolaylaştırmak güzeldir|Make things easy.|İşleri kolaylaştır.",
+"困难|kùnnan|zor|Zorluk çıkarma|Do not make them difficult.|Zorlaştırma.",
+"喜讯|xǐxùn|müjde|İyiliği müjdele|Give good news.|Müjde ver."],
+[["宽容是一种美德。","Kolaylaştırmak güzel bir davranıştır."],
+["不要制造困难，要带来希望和好消息。","Zorluk çıkarmayın; müjde verip insanları yakınlaştırın." ]]);
+
+HZ(45,'知识是责任','安奈斯；伊本·马哲',[
+"知识|zhīshi|bilgi|Bilgi öğrenmek iyidir|Knowledge is a duty.|İlim öğrenmek farzdır.",
+"学习|xuéxí|öğrenmek|Her gün yeni kelime öğren|Keep learning every day.|Her gün öğrenmeye devam et.",
+"责任|zérèn|sorumluluk|Öğrenmek bir sorumluluk|Knowledge carries responsibility.|Bilgi sorumluluk getirir.",
+"传授|chuánshòu|öğretmek|Öğrendiklerini paylaş|Share what you learn.|Öğrendiklerini öğret."],
+[["向真主寻求知识，对每个穆斯林来说都是责任。","İlim öğrenmek her Müslümana farzdır."],
+["将知识付诸实践，并分享给需要的人。","Bilgini uygulama ve başkalarıyla paylaş." ]]);
+
+HZ(46,'言行一致','艾布·达尔德；艾哈迈德',[
+"品德|pǐndé|ahlak|Güzel ahlakla konuş|Good character matters.|Güzel ahlak önemlidir.",
+"言语|yányǔ|konuşma|Doğru söz söyle|Speak truthfully.|Doğru konuş.",
+"心灵|xīnlíng|kalp|Kalbinle davran|Let your heart guide you.|Kalbinle hareket et.",
+"善行|shànxíng|iyilik|Her gün bir iyilik yap|Good deeds improve hearts.|İyilik kalbi iyileştirir."],
+[["真主喜爱品德高尚、言行一致的人。","Allah güzel ahlaklı ve sözleriyle amelleri uyumlu olanı sever."],
+["以善意和诚实面对每个人。","Her kişiye iyi niyet ve doğrulukla yaklaş." ]]);
+
+HS(41,'La intención','Ómar ibn al-Jattab; Bujari y Muslim',[
+"intención|niyet|niyet belli eder|A cada persona según su intención.|Niyete göre karşılık.",
+"acción|eylem|bir işi yapmak|Una acción comienza con una intención.|Eylem niyetle başlar.",
+"recompensa|ödül|yapılan iyilik için ödül|La recompensa depende del propósito.|Mükafat niyete bağlıdır.",
+"migración|göç|Allah için göç etmek|Migrar por Dios tiene mérito.|Allah için göçün sevabı vardır.",
+"matrimonio|evlilik|bir niyetle evlenmek|El matrimonio debe tener propósito.|Evlilik bir niyetle yapılır."],
+[["Los actos se juzgan por las {intenciones}.","Ameller niyetlere göredir."],
+["Quien migra por Dios y su Mensajero recibe la recompensa de su propósito.","Allah ve Resûlü için göç edenin mükafatı niyetiyle ilgilidir." ]]);
+
+HS(42,'Amar a tu hermano','Anas ibn Malik; Bujari y Muslim',[
+"hermano|kardeş|diğer Müslüman|Amar al hermano como a uno mismo.|Kardeşi kendin gibi sev.",
+"amar|sevmek|sevgiyle bağlanmak|Amar lo que amas para ti.|Kendin için sevdiğini sev.",
+"creer|inanmak|iman etmek|La fe se fortalece con el amor.|İman sevgiyi güçlendirir.",
+"palabra|kelime|konuşmanın parçası|Usa palabras bondadosas.|Güzel söz kullan."],
+[["Nadie de vosotros tendrá fe hasta que ame a su {hermano} como se ama a sí mismo.","Kardeşini kendin gibi sevmedikçe tam iman etmiş olmaz."],
+["Ama a los demás con sinceridad y bondad.","Başkasını samimiyet ve iyilikle sev." ]]);
+
+HS(43,'Sonreír es una caridad','Abu Darda; Tirmizi',[
+"sonreír|gülümsemek|mutlu görünmek|Sonreír es un gesto sencillo.|Gülümsemek basit bir davranıştır.",
+"caridad|sadaka|yardım etmek|La sonrisa también puede ser caridad.|Gülümsemek de sadakadır.",
+"hermano|kardeş|bir dost|Sonríe a tu hermano.|Kardeşine gülümse.",
+"daño|zarar|kötü bir şey|Retira el daño del camino.|Yoldan zararı kaldır."],
+[["Sonreír ante el rostro de tu {hermano} es una {caridad}.","Kardeşinin yüzüne gülümsemen sadakadır."],
+["Mostrar el camino y quitar una piedra del camino también son buenas obras.","Yolu göstermek ve yoldan taşı kaldırmak da iyiliktir." ]]);
+
+HS(44,'Facilitar, no dificultar','Anas ibn Malik; Bujari y Muslim',[
+"facilitar|kolaylaştırmak|işi kolay yapmak|Facilita las cosas para otros.|İşleri kolaylaştır.",
+"dificultar|zorlaştırmak|işi zor yapmak|No dificultes el trabajo ajeno.|İşleri zorlaştırma.",
+"buena noticia|müjde|iyi haber|Da buenas noticias.|Müjde ver.",
+"paciencia|sabah|sakin beklemek|Ten paciencia.|Sabırlı ol."],
+[["Facilita las cosas y no las {dificultes}.","Kolaylaştırın, zorlaştırmayın."],
+["Da una buena noticia y acerca a las personas a la bondad.","Müjdeleyin ve insanları iyiliğe yaklaştırın." ]]);
+
+HS(45,'Buscar conocimiento','Anas ibn Malik; Ibn Majah',[
+"conocimiento|bilgi|öğrenilmiş şeyler|El conocimiento abre caminos.|Bilgi yollar açar.",
+"aprender|öğrenmek|bilgi edinmek|Aprende algo cada día.|Her gün bir şey öğren.",
+"enseñar|öğretmek|başkasına anlatmak|Comparte lo que aprendiste.|Öğrendiklerini paylaş.",
+"responsabilidad|sorumluluk|yapılması gereken görev|El conocimiento exige responsabilidad.|Bilgi sorumluluk ister."],
+[["Buscar conocimiento es obligatorio para todo musulmán.","İlim öğrenmek her Müslüman için farzdır."],
+["Aprende, practica y comparte el conocimiento útil.","Öğren, uygula ve faydalı bilgiyi paylaş." ]]);
+
+HS(46,'La belleza del carácter','Abu Huraira; Bujari y Muslim',[
+"carácter|ahlak|davranış biçimi|Un buen carácter eleva a la persona.|Güzel ahlak kişiyi yükseltir.",
+"bondad|iyilik|güzel davranış|La bondad mejora la relación.|İyilik ilişkileri güzelleştirir.",
+"sinceridad|samimiyet|içtenlik|Habla con sinceridad.|Samimi konuş.",
+"paciencia|sabır|zorlukta kalmak|La paciencia forma el carácter.|Sabır karakteri oluşturur."],
+[["Una parte de la perfección del Islam es dejar lo que no te concierne.","İslam'ın güzelliği kendini ilgilendirmeyeni bırakmaktır."],
+["Trata a las personas con bondad y paciencia.","İnsanlara iyilik ve sabırla yaklaş." ]]);
 </script>
 <script>/* Deneme sınavları (EXQ) ve konuşma / yazma / çeviri görevleri (TASKS) */
 window.EXQ = {
@@ -9613,7 +9719,7 @@ ALL.forEach(u => {
 
 /* ---------- kayıt ---------- */
 const KEY = 'dilbaz.v1';
-const defState = () => ({ lang: 'en', xp: 0, xpToday: 0, xpDate: '', goal: 20, streak: 0, last: '', theme: 'system', done: {}, srs: {}, lt: {}, mock: {} });
+const defState = () => ({ lang: 'en', hadithLang: 'en', xp: 0, xpToday: 0, xpDate: '', goal: 20, streak: 0, last: '', theme: 'system', done: {}, srs: {}, lt: {}, mock: {} });
 function load() { try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) return Object.assign(defState(), j); } catch (e) {} return defState(); }
 let S = load();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -9758,12 +9864,20 @@ function packsHTML(x) {
   return `<details class="packs" open><summary class="hd"><b>Tüm kelime paketleri</b><span>${wc} kelime · ${dn}/${all.length} paket</span></summary><div class="ulist">${all.map(unitCard).join('')}</div></details>`;
 }
 function hadithHTML() {
-  const hs = CONTENT.hadis, dn = hs.filter(u => stepsDone(u) === 4).length;
+  const lang = S.hadithLang || 'en';
+  const hs = CONTENT.hadis.filter(u => u.lang === lang);
+  const dn = hs.filter(u => stepsDone(u) === 4).length;
   const next = hs.find(u => stepsDone(u) < 4);
-  const cards = hs.map(u => { const n = stepsDone(u); return `<button class="ucard" data-act="open" data-u="${u.id}"><span class="tt">${u.no}. ${esc(u.title)}</span><span class="ws"><span>${esc(u.src)}</span></span><span class="ws">${u.words.slice(0, 5).map(w => tspan(w.w, 'en')).join('')}</span><span class="dots">${STEPS.map((s, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}<span>${n}/4</span></span></button>`; }).join('');
-  return `<main class="page"><h1>Hadislerle İngilizce</h1><p class="lead">${hs.length} hadisin İngilizce anlatımıyla kelime, okuma, test ve cümle kurma çalış. Her derste: anahtar kelimeler → hadis metni (bilmediğin kelimeye dokun) → test → cümle kurma. ${dn}/${hs.length} ders tamam.</p>
+  const langName = lang === 'zh' ? 'Çince' : lang === 'es' ? 'İspanyolca' : 'İngilizce';
+  const cards = hs.map(u => { const n = stepsDone(u); return `<button class="ucard" data-act="open" data-u="${u.id}"><span class="tt">${u.no}. ${esc(u.title)}</span><span class="ws"><span>${esc(u.src)}</span></span><span class="ws">${u.words.slice(0, 5).map(w => tspan(w.w, u.lang)).join('')}</span><span class="dots">${STEPS.map((s, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}<span>${n}/4</span></span></button>`; }).join('');
+  const chips = `<div class="lchips" role="group" aria-label="Hadis öğrenme dili">
+    <button class="lchip" data-act="hlang" data-l="en" aria-pressed="${lang === 'en'}">İngilizce</button>
+    <button class="lchip" data-act="hlang" data-l="zh" aria-pressed="${lang === 'zh'}">Çince</button>
+    <button class="lchip" data-act="hlang" data-l="es" aria-pressed="${lang === 'es'}">İspanyolca</button>
+  </div>`;
+  return `<main class="page"><h1>Hadislerle ${langName}</h1>${chips}<p class="lead">${hs.length} ${langName} hadis dersinde kelime, okuma, test ve cümle kurma çalış. Her ders: anahtar kelimeler → metin → test → cümle kurma. ${dn}/${hs.length} ders tamam.</p>
   ${next ? `<section class="hero"><span class="k">Sıradaki hadis</span><h2>${next.no}. ${esc(next.title)}</h2><p>${esc(next.src)}</p><button class="btn" data-act="open" data-u="${next.id}">Başla</button></section>` : ''}
-  <div class="ulist">${cards}</div><p class="note" style="margin-top:12px">İngilizce metinler anlam çevirisidir; dil çalışması içindir, dinî kaynak yerine geçmez. Metinleri dil öğrenimi için sade İngilizceyle yazdım; ayrıntı için güvenilir hadis kaynaklarına bak.</p></main>`;
+  <div class="ulist">${cards}</div><p class="note" style="margin-top:12px">Metinler dil öğrenimi için sadeleştirilmiştir; dinî hüküm veya kaynak değerlendirmesi yerine geçmez. Resmî kaynaklardan doğrula.</p></main>`;
 }
 function examsHTML() {
   const cards = CONTENT.exams.map(x => {
@@ -10335,6 +10449,7 @@ function act(a, el) {
   switch (a) {
     case 'tab': closeSheet(); V = { name: el.dataset.v }; L = null; render(); window.scrollTo(0, 0); break;
     case 'lang': S.lang = el.dataset.l; save(); render(); break;
+    case 'hlang': S.hadithLang = el.dataset.l; save(); render(); break;
     case 'theme': S.theme = el.dataset.v; save(); applyTheme(); render(); showToast('Tema güncellendi'); break;
     case 'goal': S.goal = +el.dataset.v; save(); render(); showToast('Günlük hedef güncellendi'); break;
     case 'export': {
@@ -10345,7 +10460,7 @@ function act(a, el) {
     }
     case 'import': $('#importFile').click(); break;
     case 'open': closeSheet(); openUnit(el.dataset.u); break;
-    case 'close': closeSheet(); { const ex = L && L.u && L.u.id.indexOf('x-') === 0; const rv = L && L.kind === 'review', lt = L && L.kind === 'ltest'; go(rv ? 'review' : lt ? 'practice' : ex ? 'exams' : (L && L.u && L.u.id.indexOf('h-') === 0) ? 'hadith' : 'home'); } break;
+    case 'close': closeSheet(); { const ex = L && L.u && L.u.id.indexOf('x-') === 0; const rv = L && L.kind === 'review', lt = L && L.kind === 'ltest'; go(rv ? 'review' : lt ? 'practice' : ex ? 'exams' : (L && L.u && (L.u.id.indexOf('h-') === 0 || L.u.id.indexOf('h-z-') === 0 || L.u.id.indexOf('h-s-') === 0)) ? 'hadith' : 'home'); } break;
     case 'say': speak(el.dataset.t, el.dataset.l); break;
     case 'sheetclose': closeSheet(); break;
     case 'step': setStep(el.dataset.s); break;
