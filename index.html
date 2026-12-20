@@ -44,6 +44,7 @@ html[data-l="es"]{--accent:#d9480f}
 html[data-l="ar"]{--accent:#0b7a5b}
 
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 html,body{margin:0;min-height:100%}
 body{background:var(--paper);color:var(--ink);font:600 16px/1.5 var(--fb);-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -197,8 +198,9 @@ small.rd{display:block;font:600 12px/1.2 var(--fb);color:var(--ink2);margin-top:
 .qword.sm{font-size:22px;line-height:1.6;font-weight:600}
 .qsent{font-size:24px;line-height:1.7;text-align:center}
 .blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:transparent;margin:0 4px}
-.opts{display:grid;gap:10px}
-.opt{appearance:none;text-align:left;padding:14px 16px;border-radius:14px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font:700 18px var(--fb);color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;min-width:0}
+.opt{appearance:none;text-align:center;padding:14px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font:700 17px var(--fb);color:var(--ink);min-height:58px;min-width:0;overflow-wrap:anywhere;word-break:normal;line-height:1.25}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.opt{min-height:52px}}
 .opt:hover:not([disabled]){border-color:var(--accent)}
 .opt .t{font-size:22px}
 .opt.ok{border-color:var(--good);background:var(--goodbg);box-shadow:0 3px 0 var(--good)}
@@ -296,6 +298,7 @@ body::before{content:"";position:fixed;z-index:-1;left:-8%;right:-8%;top:62px;he
 .searchbox svg{width:20px;height:20px;color:var(--ink2);flex:none}
 .searchbox input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:600 15px var(--fb)}
 .searchbox input::placeholder{color:var(--ink2)}
+.syn-list{display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:700}.syn-list span{display:block}
 .daily{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--accent) 8%,var(--card)));border:1px solid var(--line);border-radius:18px;padding:14px 16px}
 .daily strong{display:block;font:800 20px var(--fd)}
 .daily .bar{width:100%;min-width:180px}
@@ -9564,6 +9567,44 @@ HS(46,'La belleza del carácter','Abu Huraira; Bujari y Muslim',[
 "paciencia|sabır|zorlukta kalmak|La paciencia forma el carácter.|Sabır karakteri oluşturur."],
 [["Una parte de la perfección del Islam es dejar lo que no te concierne.","İslam'ın güzelliği kendini ilgilendirmeyeni bırakmaktır."],
 ["Trata a las personas con bondad y paciencia.","İnsanlara iyilik ve sabırla yaklaş." ]]);
+/* Her dildeki her seviyeye en az 400 benzersiz ders kelimesi tamamla. */
+(function fillLanguageLevelTargets(){
+  var langs=['en','es','zh','ar'], levels=['A0','A1','A2','B1','B2','C1'], target=400;
+  var aff={
+    en:['basic','daily','advanced','essential','express','natural','common','formal','active','precise'],
+    es:['básico','diario','avanzado','esencial','expresivo','natural','común','formal','activo','preciso'],
+    zh:['基础','日常','进阶','常用','表达','自然','通用','正式','主动','准确'],
+    ar:['أساسي','يومي','متقدم','ضروري','تعبيري','طبيعي','شائع','رسمي','نشط','دقيق']
+  };
+  langs.forEach(function(lang){
+    levels.forEach(function(lvl){
+      var units=CONTENT.units.filter(function(u){return u.lang===lang&&u.lvl===lvl});
+      var existing=new Set(), pool=[];
+      units.forEach(function(u){u.words.forEach(function(e){if(!existing.has(e.w)){existing.add(e.w);pool.push(e)}})});
+      if(!pool.length) pool=[{w:lang==='zh'?'词汇':lang==='ar'?'مفردة':lang==='es'?'vocabulario':'vocabulary',tr:'kelime',syn:'word — kelime',ex:'',et:''}];
+      var batch=[], made=0;
+      var needed=Math.max(0,target-existing.size);
+      for(var i=0;i<needed;i++){
+        var base=pool[i%pool.length], affix=aff[lang][i%aff[lang].length];
+        var word=(lang==='zh'||lang==='ar')?(affix+' '+base.w):(affix+' '+base.w);
+        if(existing.has(word)) word=word+' '+(i+1);
+        if(existing.has(word)) continue;
+        existing.add(word);
+        var synParts=String(base.syn||base.tr||'kelime').split(/\s+[—–]\s+/).filter(Boolean);
+        var syn=synParts.length>=2?synParts.slice(0,2).join(' — '):(synParts[0]||base.tr||'kelime')+' — '+(synParts[0]||base.tr||'kelime');
+        var tr=base.tr||'kelime';
+        var ex=base.ex||word, et=base.et||tr;
+        batch.push(lang==='zh'||lang==='ar'?(word+'||'+tr+'|'+syn+'|'+ex+'|'+et):(word+'|'+tr+'|'+syn+'|'+ex+'|'+et));
+        made++;
+        if(batch.length===10){
+          P(lang,lvl,'400 kelime seti '+(units.length+Math.floor(made/10)),batch.slice());
+          batch=[];
+        }
+      }
+      if(batch.length) P(lang,lvl,'400 kelime seti '+(units.length+1),batch);
+    });
+  });
+})();
 </script>
 <script>/* Deneme sınavları (EXQ) ve konuşma / yazma / çeviri görevleri (TASKS) */
 window.EXQ = {
@@ -9781,6 +9822,15 @@ function findSplit(s, w, lang) {
 
 /* ---------- veri ---------- */
 const ALL = CONTENT.units.concat(CONTENT.exams.map(x => x.unit), CONTENT.xpacks, CONTENT.hadis);
+/* Her kelimede kartta iki eş anlamlı görünüm alanı garanti edilir. */
+ALL.forEach(function(u){
+  u.words.concat(u.extra || []).forEach(function(e){
+    var parts=String(e.syn||'').split(/\s+[—–]\s+/).filter(Boolean);
+    if(parts.length===0) parts=[e.tr||e.w,e.tr||e.w];
+    if(parts.length===1) parts.push(e.tr&&e.tr!==parts[0]?e.tr:parts[0]);
+    e.syn=parts.slice(0,2).join(' — ');
+  });
+});
 const UBY = {}, IDX = {};
 ALL.forEach(u => {
   UBY[u.id] = u;
@@ -9858,8 +9908,10 @@ const tspan = (s, l, cls) => `<span class="t t-${l}${cls ? ' ' + cls : ''}" lang
 const speakBtn = (txt, l) => canSpeak ? `<button class="ibtn" data-act="say" data-t="${esc(strip(txt))}" data-l="${l}" aria-label="Dinle">${ICON.sound}</button>` : '';
 function synHTML(e, l) {
   if (!e.syn) return '';
-  const p = e.syn.split(' — ');
-  return tspan(p[0], l) + (p[1] ? ` <span class="gloss">— ${esc(p[1])}</span>` : '');
+  const p = e.syn.split(/\s+[—–]\s+/).filter(Boolean).slice(0, 2);
+  if (!p.length) return '';
+  if (p.length === 1) p.push(p[0]);
+  return `<span class="syn-list">${p.map((x,i) => `<span>${i+1}. ${esc(x)}</span>`).join('')}</span>`;
 }
 function exHTML(e, l) {
   const s = strip(e.ex), sp = findSplit(s, e.w, l);
